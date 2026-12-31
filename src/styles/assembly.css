@@ -1,0 +1,322 @@
+.assembly {
+  height: 365svh;
+  background: radial-gradient(ellipse 65% 35% at 72% 50%, #15161a, transparent), var(--deep);
+  border-block: 1px solid var(--edge);
+}
+.assembly-frame {
+  position: sticky;
+  top: min(70px, var(--nav));
+  height: calc(100svh - min(70px, var(--nav)));
+  background: radial-gradient(ellipse at 70% 42%, #1d1f24 0%, #101114 38%, var(--deep) 68%);
+  overflow: hidden;
+}
+.assembly-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 1550px;
+  padding-block: clamp(20px, 5vh, 70px) 24px;
+}
+.assembly-top,
+.assembly-note,
+.model-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.assembly-top .label {
+  margin: 0;
+  color: var(--platinum);
+}
+.assembly-main {
+  display: grid;
+  grid-template-columns: 39% 61%;
+  align-items: center;
+  min-height: 0;
+  flex: 1;
+}
+.stage-info h2 {
+  margin: 13px 0 22px;
+  font-size: clamp(40px, 4.6vw, 82px);
+}
+.stage-info p {
+  min-height: 7.2em;
+  max-width: 38ch;
+  font-size: clamp(16px, 1.25vw, 21px);
+}
+.stage-info .row {
+  gap: 10px;
+  margin-top: 12px;
+}
+.stage-info .compact {
+  margin-left: 8px;
+  font-size: 14px;
+  height: 44px;
+}
+.viewer {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.model {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  isolation: isolate;
+}
+.model:active {
+  cursor: grabbing;
+}
+.model:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 3%;
+  left: 16%;
+  height: 9%;
+  width: 68%;
+  background: radial-gradient(ellipse, #000a, transparent 70%);
+  filter: blur(6px);
+}
+.model > div,
+.model .loading {
+  position: absolute !important;
+  inset: 0;
+}
+.model.still {
+  cursor: default;
+  mix-blend-mode: screen;
+}
+.model.still img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+.model-tools {
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 3svh;
+  color: var(--muted);
+  font-size: 13px;
+}
+.model-tools > span {
+  margin-right: 16px;
+}
+.model-tools .icon {
+  width: 42px;
+  height: 42px;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.timeline button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-top: 2px solid #ffffff29;
+  text-align: left;
+  padding: 16px 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.timeline button:is([aria-current], :hover) {
+  border-color: var(--pearl);
+  color: var(--pearl);
+}
+.timeline .micro {
+  color: inherit;
+}
+.assembly-note {
+  margin-top: 15px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.assembly.manual {
+  height: auto;
+}
+.manual .assembly-frame {
+  position: relative;
+  top: 0;
+  height: max(690px, 93svh);
+}
+.parts-dialog {
+  width: min(92vw, 610px);
+  padding: 0;
+  color: var(--pearl);
+  max-height: 86svh;
+}
+.parts-dialog::backdrop {
+  background: #000a;
+}
+.parts-dialog[open] {
+  animation: arrive 0.4s var(--ease);
+}
+.parts-dialog > div {
+  padding: clamp(22px, 3vw, 42px);
+}
+.parts-dialog .row {
+  justify-content: space-between;
+}
+.parts-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin: 20px 0;
+  border-block: 1px solid var(--edge);
+  padding: 18px 0;
+}
+.parts-list button {
+  text-align: left;
+  padding: 11px 12px;
+  font-size: 14px;
+  color: var(--silver);
+  border-radius: 8px;
+}
+.parts-list button:hover,
+.parts-list button[aria-pressed="true"] {
+  background: #ffffff1a;
+  color: white;
+}
+.parts-dialog p {
+  font-size: 15px;
+  min-height: 6.5em;
+}
+.parts-dialog h4 {
+  margin-bottom: 10px;
+}
+@media (max-width: 1050px) {
+  .timeline button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .stage-info .row {
+    gap: 6px;
+  }
+  .stage-info .compact {
+    margin-left: 0;
+  }
+}
+@media (max-width: 900px) {
+  .assembly-inner {
+    padding-block: 20px;
+  }
+  .assembly-main {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: stretch;
+    gap: 22px;
+  }
+  .viewer {
+    flex: 1;
+  }
+  .model-tools {
+    margin: 0;
+  }
+  .model-tools > span {
+    font-size: 12px;
+    margin-right: 4px;
+  }
+  .stage-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .stage-info p {
+    min-height: 5em;
+    max-width: 100%;
+    font-size: 15px;
+  }
+  .stage-info h2 {
+    font-size: 34px;
+    margin: 5px 0 10px;
+  }
+  .stage-info .row {
+    margin-top: 0;
+  }
+  .timeline {
+    position: static;
+    display: grid;
+    gap: 5px;
+  }
+  .timeline button {
+    justify-content: center;
+    padding: 10px;
+  }
+  .timeline button span + span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .assembly-note {
+    margin-top: 0;
+  }
+}
+@media (max-width: 690px) {
+  .stage-info {
+    display: block;
+  }
+  .stage-info .row {
+    margin-top: 10px;
+  }
+  .assembly-top .label:before {
+    display: none;
+  }
+  .assembly-top .micro {
+    font-size: 9px;
+  }
+  .assembly-inner {
+    padding-block: 14px;
+  }
+  .model-tools .icon {
+    width: 40px;
+    height: 40px;
+  }
+  .model-tools {
+    gap: 6px;
+  }
+  .model-tools > span {
+    font-size: 11px;
+  }
+  .stage-info p {
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 4.5em;
+  }
+  .stage-info h2 {
+    font-size: 30px;
+  }
+  .assembly-note {
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
+  .assembly-main {
+    gap: 12px;
+  }
+  .parts-list button {
+    padding: 9px 5px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 620px), (prefers-reduced-motion: reduce) {
+  .assembly {
+    height: auto;
+  }
+  .assembly-frame {
+    position: relative;
+    top: 0;
+    height: max(690px, 93svh);
+  }
+}
